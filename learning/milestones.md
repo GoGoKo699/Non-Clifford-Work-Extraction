@@ -254,7 +254,7 @@ the map for targeted parts of the single educational anchor.
 
 **Central question.** Which diagonal sign function places the positive population bias on the lower half of energies?
 
-**Understanding target.** On an odd active block, show that $`\operatorname{sgn}(\sum_i Z_i)`$ has equal positive and negative multiplicities, and that the positive positions correspond to the lower half of the energy spectrum.
+**Understanding target.** On an odd active block, show that $`\mathrm{sgn}(\sum_i Z_i)`$ has equal positive and negative multiplicities, and that the positive positions correspond to the lower half of the energy spectrum.
 
 **Dependencies and role.** M05 and M15; translate the spectral benchmark into the operator target for a circuit.
 
@@ -266,7 +266,7 @@ the map for targeted parts of the single educational anchor.
 
 **Central question.** How can majority be computed by flipping only the spin carrying the compressed bias?
 
-**Understanding target.** Derive the identity $`\operatorname{sgn}(\sum_i z_i)=z_1\operatorname{sgn}(1+\sum_{i>1}z_1z_i)`$ for odd block size. Relate the products $`z_1z_i`$ to first-spin-controlled CNOTs.
+**Understanding target.** Derive the identity $`\mathrm{sgn}(\sum_i z_i)=z_1\mathrm{sgn}(1+\sum_{i>1}z_1z_i)`$ for odd block size. Relate the products $`z_1z_i`$ to first-spin-controlled CNOTs.
 
 **Dependencies and role.** M08, M12 and M21; obtain the actual reversible transformation rather than a full ordering of all basis strings.
 

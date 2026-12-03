@@ -24,10 +24,10 @@ numbers refer to that edition. [Course PDF](https://jhwatrous.github.io/UQIC.pdf
 | Observable and its expectation | $`Z_i`$ has value $`z_i=(-1)^{x_i}`$ on bit string $`x`$. The energy on that spin is $`\Delta(1-z_i)/2`$. |
 | Unitary operation and conjugation | $`U\rho_\eta U^\dagger`$ is the output state. Tracking the conjugation $`UPU^\dagger`$ follows the deviation from the uniform state. |
 | Standard-basis ancillary qubits | A clean ancillary register begins in $`\lvert 0\cdots0\rangle`$ and returns to it exactly. A Clifford can change the choice of pure stabilizer basis. |
-| Phase gate $`T=\operatorname{diag}(1,e^{i\pi/4})`$ | Up to a global phase, it is a Bloch-angle $`\pi/4`$ rotation about $`Z`$. Clifford conjugation gives the same rotation about any nonidentity Pauli axis. |
+| Phase gate $`T=\mathrm{diag}(1,e^{i\pi/4})`$ | Up to a global phase, it is a Bloch-angle $`\pi/4`$ rotation about $`Z`$. Clifford conjugation gives the same rotation about any nonidentity Pauli axis. |
 
 At input, tracing out even one spin kills the parity term because
-$`\operatorname{Tr}Z=0`$. Thus every site begins with zero polarization and
+$`\mathrm{Tr}Z=0`$. Thus every site begins with zero polarization and
 mean energy $`\Delta/2`$. The battery work equals $`\Delta/2`$ times the sum
 of the output $`Z_i`$ expectations. The endpoint asks for mean energy decrease
 under cyclic unitary control of the supplied battery. [Battery model](../science/model.md)
@@ -47,8 +47,8 @@ put the control signs into coordinates relative to spin 1. In the final
 coordinates the bias has become
 
 ```math
-z_1\,\operatorname{sgn}(1+z_1z_2+z_1z_3)
-=\operatorname{sgn}(z_1+z_2+z_3).
+z_1\,\mathrm{sgn}(1+z_1z_2+z_1z_3)
+=\mathrm{sgn}(z_1+z_2+z_3).
 ```
 
 The positive bias now lies on the four lowest-energy strings. Under uniform

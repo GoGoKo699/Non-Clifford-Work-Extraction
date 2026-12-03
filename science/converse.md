@@ -7,7 +7,7 @@ Discard Pauli phases and label Pauli strings on the joint register by a vector s
 Each T gate is a Pauli rotation up to phase. Move all Cliffords to the end, conjugating the rotation axes as needed. For any Pauli $`P`$, conjugation by a rotation about $`R`$ keeps $`P`$ fixed if they commute. If they anticommute, the result is a combination of $`P`$ and $`iRP`$. With axes $`R_1,\ldots,R_k`$, the support before the final Clifford is therefore contained in
 
 ```math
-V=G+\operatorname{span}_{\mathbb F_2}\{R_1,\ldots,R_k\},
+V=G+\mathrm{span}_{\mathbb F_2}\{R_1,\ldots,R_k\},
 \qquad \dim V\le a+1+k .
 ```
 
@@ -28,8 +28,8 @@ By the pure product return, joint unitary invariance of the spectrum implies tha
 Let $`B=\sum_{i\in J}Z_i`$ for the active site set $`J`$. The work is
 
 ```math
-\frac{\eta\Delta}{2^{n+1}}\operatorname{Tr}(AB)
-\le\frac{\eta\Delta}{2^{n+1}}\operatorname{Tr}|B|
+\frac{\eta\Delta}{2^{n+1}}\mathrm{Tr}(AB)
+\le\frac{\eta\Delta}{2^{n+1}}\mathrm{Tr}|B|
 =\frac{\eta\Delta}{2}\mathbb E|S_m|.
 ```
 

@@ -9,14 +9,14 @@ Apply CNOTs with each qubit $`j\ge2`$ as control and qubit 1 as target. Under co
 Let $`m\le n`$ be odd. Write $`z_i\in\{-1,1\}`$ for the basis sign of qubit $`i`$. Use a reversible controlled flip of qubit 1 to multiply its bias sign by
 
 ```math
-f(z_2,\ldots,z_m)=\operatorname{sgn}\left(1+\sum_{i=2}^m z_i\right).
+f(z_2,\ldots,z_m)=\mathrm{sgn}\left(1+\sum_{i=2}^m z_i\right).
 ```
 
 This maps the deviation $`Z_1`$ to the diagonal function $`z_1f(z_2,\ldots,z_m)`$. Apply CNOTs from qubit 1 to the other active qubits. Their conjugation replaces each argument $`z_i`$ of $`f`$ by $`z_1z_i`$. Thus the final deviation in the active block is
 
 ```math
-z_1\operatorname{sgn}\left(1+z_1\sum_{i=2}^m z_i\right)
-=\operatorname{sgn}\left(\sum_{i=1}^m z_i\right).
+z_1\mathrm{sgn}\left(1+z_1\sum_{i=2}^m z_i\right)
+=\mathrm{sgn}\left(\sum_{i=1}^m z_i\right).
 ```
 
 The unused spins are maximally mixed and independent of the active block at output. The mean decrease is $`\eta\Delta\,\mathbb E|S_m|/2`$. For odd $`n`$ use $`m=n`$. For even $`n`$ use $`m=n-1`$. Indeed, conditional on an odd integer $`S_{n-1}`$,
