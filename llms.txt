@@ -1,0 +1,19 @@
+# Non-Clifford Work Extraction
+
+> Native T-gate bounds and reversible circuits for extracting mean work from a parity-biased spin battery.
+
+## Authoritative science
+
+- [Model and work law](science/model.md): Supplied state, gate budget, exact ancillary return, finite bounds and uniform asymptotic scaling.
+- [Converse](science/converse.md): Binary Pauli support, active local energies, and spectral rearrangement.
+- [Majority circuit](science/majority-circuit.md): Full ergotropy, exact Toffoli synthesis route and logarithmic clean workspace.
+- [Rank-based circuit](science/hierarchical-sorter.md): Linear T count and any fixed fraction of the full work on the battery alone.
+- [Ancilla-free circuits](science/ancilla-free.md): Tunable rotation protocol, exact ancilla-free three-T optimum and synthesis costs.
+- [Related work](references/related-work.md): Attribution for the Clifford-only and unrestricted endpoints and circuit primitives.
+
+## Learning and verification
+
+- [Learning route](learning/README.md): Educational anchor and navigation.
+- [Anchor bridge](learning/anchor-bridge.md): Source-to-project notation and proof connections.
+- [Milestone map](learning/milestones.md): Thirty milestones with dependencies and pointers.
+- [Verification guide](verification/README.md): Reproduction command, finite checks and limitations.
