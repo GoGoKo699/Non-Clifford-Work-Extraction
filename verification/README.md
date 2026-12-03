@@ -15,7 +15,7 @@ python3 verification/verify_quantiles.py
 - The finite three-T enumeration checks all 64 binary symplectic commutation patterns of the initial parity and three independent rotation axes. The converse reduces the only case of interest to four independent labels, as explained in the scientific account.
 - The seeded Pauli expansion checks 840 rotation sequences for the support-rank constraint, active output count, and energy bound.
 
-The exhaustive basis checks use integer arithmetic for energy sorting. The statevector and seeded Pauli checks use floating-point arithmetic with absolute tolerance \(10^{-12}\). The general resource bounds follow from the analytic arguments.
+The exhaustive basis checks use integer arithmetic for energy sorting. The statevector and seeded Pauli checks use floating-point arithmetic with absolute tolerance `1e-12`. The general resource bounds follow from the analytic arguments.
 
 ## Hierarchical rank aggregation
 
