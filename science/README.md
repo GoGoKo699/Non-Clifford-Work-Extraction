@@ -10,4 +10,6 @@
 
 [Ancilla-free circuits](ancilla-free.md) gives the exact three-T optimum on the battery, a construction with tunable rotations, and the cost of individually synthesizing those rotations.
 
+[Parity gathering on a noisy line](parity-gathering.md) changes the resource to local depth under repeated depolarization. It proves the exact cost of gathering, the geometric bound for branching and a circuit attaining the sharp limiting fraction.
+
 [Prior work](../references/related-work.md) identifies the Clifford ergotropy endpoint, related control problems, and the inherited circuit primitives. [Verification](../verification/README.md) reproduces finite checks and specifies their coverage.

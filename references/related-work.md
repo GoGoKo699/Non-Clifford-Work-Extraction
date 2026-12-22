@@ -9,6 +9,14 @@
 - T. Konar and J. Zakrzewski, arXiv:2605.03600 (2026), Sec. V. Circuit locality and resource constraints are used in charging, while ergotropy is evaluated by unrestricted passive sorting of the charged state. The flat-rank spectral sort is a shared ingredient. The gate budget here is placed on the extraction circuit. [Paper](https://arxiv.org/html/2605.03600v1)
 - *Quantum Feedback Work* obtains the same half-spectrum sorting benchmark when one bit of feedback from a supplied Bell purifier is available. That model prices the message and isolated reset. Here the battery comes with the parity bias, the controller receives no purifier, and the majority sorter is matched to the fixed half-spectrum target. [Circuit and model](https://github.com/GoGoKo699/Quantum-Feedback-Work/blob/0e809b8092bfa95ba87825cb357d664294c8a22d/science/bell_pair_circuit.md)
 
+## Parity on a noisy line
+
+The [local-depth problem](../science/parity-gathering.md) uses the same parity spectrum as the native T problem. It charges every gate layer including swaps and applies depolarization to all spins after each layer. The two resource budgets give different constraints on the controller.
+
+[Noise-Limited Work Extraction](https://github.com/GoGoKo699/Noise-Limited-Work-Extraction/blob/7b1b563eb9ee7151bf2cb4ebd3dd0494f1581557/science/parity-work.md) gives the all-unitary upper bound for this shared problem. Its [local sorter analysis](https://github.com/GoGoKo699/Noise-Limited-Work-Extraction/blob/0151aee4507e9b904daa0351014ca54cd707782d/science/robust-rank-sorter.md) supplies routing, exact synthesis with arbitrary rotations and the reduced adjoint method. The present account develops the exact gathering cost, the capped forest estimate and the inverse circuit with vanishing relative loss. The limiting fraction concerns net gate work and excludes heat.
+
+The [quadratic parity readout theorem](https://github.com/GoGoKo699/Quantum-Parity-Under-Erasure/blob/8e0a7f96c883147b5aee84cebc2e2d3f464e45a0/science/02-noisy-circuits.md) uses the same allowed transitions of Pauli supports. Its objective is Fisher information at zero bias. Converting a full parity bias into work requires the additional spectral bound proved in the companion account.
+
 ## Circuit methods
 
 - J. Jiang and X. Wang, *Lower bound the T-count via unitary stabilizer nullity* (2021), arXiv:2103.09999. This is a precedent for proving native T lower bounds with Pauli structure. Here the circuit need only extract work on the supplied state. Counting independent active energy terms and using spectral rearrangement gives a bound on that objective across all admissible implementations. [Paper](https://arxiv.org/abs/2103.09999)

@@ -1,9 +1,9 @@
 # Non-Clifford work extraction in 30 milestones
 
-The first 13 milestones build the physical model and the two circuit tools it
-requires, Pauli conjugation and reversible Boolean computation. The remaining
-17 follow the finite-budget converse, the exact majority circuit and the
-battery-only rank circuit. Read the [Watrous bridge](anchor-bridge.md) alongside
+The first 13 milestones build the physical model and the circuit tools of
+Pauli conjugation, noise channels and reversible Boolean computation. The
+remaining 17 follow the native T-count bound, the exact majority circuit,
+the battery-only rank circuit and the transport cost on a noisy line. Read the [Watrous bridge](anchor-bridge.md) alongside
 the map for targeted parts of the single educational anchor.
 
 ## Background and preliminaries
@@ -26,7 +26,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Construct a diagonal density matrix from classical probabilities and identify its computational-basis eigenvectors and eigenvalues.
 
-**Dependencies and role.** M01; place many two-level systems in one mathematical description.
+**Dependencies and role.** Use M01 to place many two-level systems in one mathematical description.
 
 **Conceptual connection.** A reversible classical permutation moves these probabilities, while a general unitary can create coherences as well.
 
@@ -38,7 +38,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Identify the eigenvalue of $`P=Z_1\cdots Z_n`$ as the product of the site signs. Show that tracing out one spin removes its $`Z`$ factor and makes the remaining state maximally mixed.
 
-**Dependencies and role.** M01–M02; identify the one operator carrying all the deviation from uniformity.
+**Dependencies and role.** Use M01–M02 to identify the one operator carrying all the deviation from uniformity.
 
 **Conceptual connection.** An energy summed over the individual spins initially has no direct sensitivity to this global correlation.
 
@@ -48,13 +48,13 @@ the map for targeted parts of the single educational anchor.
 
 **Central question.** What quantity does an extraction circuit optimize?
 
-**Understanding target.** Compute the initial mean energy and express mean work as $`\Delta/2`$ times the sum of the output site polarizations.
+**Understanding target.** Compute the initial mean energy and express mean work as $`\Delta/2`$ times the sum of the output site polarizations for noiseless control. For the noisy line, sum the polarization gains across gates alone.
 
-**Dependencies and role.** M01–M03; turn the physical battery into a circuit objective.
+**Dependencies and role.** Use M01–M03 to turn the physical battery into a circuit objective.
 
-**Conceptual connection.** A useful phase evolution must eventually change at least one site expectation in the energy basis.
+**Conceptual connection.** When replacement follows a gate, the gate acts on the previous noisy output. Count any energy supplied by a gate as negative work and exclude all changes during replacement.
 
-**Sources.** [Battery model](../science/model.md) and [ancilla-free circuits](../science/ancilla-free.md).
+**Sources.** [Battery model](../science/model.md) and [work under local noise](../science/parity-gathering.md#work-under-local-noise).
 
 ### M05 Unitary spectra and passive ordering
 
@@ -62,7 +62,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Explain why assigning larger eigenvalues to lower energies minimizes the mean. In a two-level spectrum with equal multiplicities, identify the half of the basis states that receive the larger eigenvalue.
 
-**Dependencies and role.** M02 and M04; set an unrestricted benchmark for the same battery.
+**Dependencies and role.** Use M02 and M04 to set an unrestricted benchmark for the same battery.
 
 **Conceptual connection.** For identical gaps, sorting by energy is equivalent to sorting by Hamming weight.
 
@@ -74,7 +74,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Give each site two bits recording its $`X`$ and $`Z`$ factors, with both bits present for $`Y`$ up to phase. Read multiplication of labels as addition over $`\mathbb F_2`$.
 
-**Dependencies and role.** M01 and M03; introduce the linear space used to count possible support.
+**Dependencies and role.** Use M01 and M03 to introduce the linear space used to count possible support.
 
 **Conceptual connection.** The binary label gives the operator term that may occur in a Pauli expansion. Its complex coefficient carries the phase and amplitude information.
 
@@ -86,7 +86,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Determine commutation by counting sites with anticommuting factors modulo two. Explain why a spanning set of pairwise commuting labels makes every pair in the span commute.
 
-**Dependencies and role.** M06; prepare the equality case in the site count.
+**Dependencies and role.** Use M06 to prepare the equality case in the site count.
 
 **Conceptual connection.** A span filled by local $`Z`$ directions and ancillary stabilizers cannot also contain an axis that anticommutes with the input support.
 
@@ -98,11 +98,11 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Apply the conjugation rule for $`Z`$ on a CNOT target and track $`Z_1\cdots Z_n`$ through the CNOT network that leaves $`Z_1`$.
 
-**Dependencies and role.** M03 and M06; connect linear label manipulations to a concrete circuit.
+**Dependencies and role.** Use M03 and M06 to connect linear label manipulations to a concrete circuit.
 
-**Conceptual connection.** Clifford gates can turn a correlation into a one-spin bias while preserving the single-term form of its deviation.
+**Conceptual connection.** Clifford conjugation leaves a single string. Each independent noise step multiplies it by $`(1-p)^w`$, where $`w`$ counts sites with a nonidentity factor. Derive the multiplier by averaging Pauli conjugations on a replaced spin.
 
-**Sources.** [Watrous, §14.3, Clifford operations](https://jhwatrous.github.io/UQIC.pdf#page=428) and the [Clifford endpoint](../science/converse.md).
+**Sources.** [Watrous, §14.3](https://jhwatrous.github.io/UQIC.pdf#page=428), [§§10.1–10.2](https://jhwatrous.github.io/UQIC.pdf#page=294) and the [Clifford endpoint](../science/converse.md).
 
 ### M09 How a Pauli rotation splits support
 
@@ -110,7 +110,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** For a given Pauli term, distinguish a commuting rotation axis from an anticommuting one. In the latter case track both the original label and the label shifted by the axis.
 
-**Dependencies and role.** M06–M08; identify the mechanism that expands the Pauli support past one direction.
+**Dependencies and role.** Use M06–M08 to identify the mechanism that expands the Pauli support past one direction.
 
 **Conceptual connection.** One rotation can split many terms while still adding at most one independent direction to their joint span.
 
@@ -122,7 +122,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Relate $`T`$ to a $`\pi/4`$ rotation about $`Z`$ up to global phase. Use a change of Pauli basis to identify other axes with the same native count.
 
-**Dependencies and role.** M08–M09; specify what the resource count means.
+**Dependencies and role.** Use M08–M09 to specify what the resource count means.
 
 **Conceptual connection.** A circuit with finitely many rotations at freely chosen angles has an exact ideal-rotation count. Its Clifford+T cost requires separate synthesis or an exact identity.
 
@@ -134,7 +134,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Describe a clean register by independent stabilizer generators. Explain why an exactly pure returned marginal forces a product with the battery and preserves the battery spectrum.
 
-**Dependencies and role.** M02, M05 and M07; articulate the physical promise used by the converse and the construction.
+**Dependencies and role.** Use M02, M05 and M07 to articulate the physical promise used by the converse and the construction.
 
 **Conceptual connection.** The same returning register contributes its stabilizer directions at both ends of the circuit, so it cannot supply additional directions free of the count.
 
@@ -146,7 +146,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Explain compute, use the predicate, and uncompute when the predicate's input register remains available. Connect Boolean AND and XOR with Toffoli and CNOT operations.
 
-**Dependencies and role.** M08 and M11; assemble the basic positive circuit technique.
+**Dependencies and role.** Use M08 and M11 to assemble the basic positive circuit technique.
 
 **Conceptual connection.** The first spin can change while the predicate's control register stays intact, allowing the remaining temporary data to be erased coherently.
 
@@ -158,11 +158,11 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** State the input state, energy gap, cyclic unitary control, Clifford and T budgets, exact ancillary-return promise and mean-work objective together. Identify the zero-T and unrestricted reference values that the following milestones connect.
 
-**Dependencies and role.** M01–M12; assemble the physical and computational premises for the finite-budget theorem.
+**Dependencies and role.** Use M01–M12 to assemble the physical and computational premises for the finite-budget theorem.
 
-**Conceptual connection.** The comparison varies the gate resource on a fixed supplied state with a fixed energy observable.
+**Conceptual connection.** The noiseless comparison varies the T count. For the separate noisy comparison, fix full parity bias and count layers of arbitrary one-site and adjacent two-site unitaries with no helpers, measurements or resets. Every spin faces replacement after each layer.
 
-**Sources.** [Model and claims](../science/model.md) and [Watrous bridge](anchor-bridge.md).
+**Sources.** [Model and claims](../science/model.md), [line model](../science/parity-gathering.md#work-under-local-noise) and [Watrous bridge](anchor-bridge.md).
 
 ## Narrative and innovation
 
@@ -172,7 +172,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Bound the total site polarization of an unassisted Clifford output by the single Pauli term it inherits. Relate exact ancillary return to the same bound when workspace is supplied.
 
-**Dependencies and role.** M04, M08, M11 and M13; establish the left endpoint in units of work.
+**Dependencies and role.** Use M04, M08, M11 and M13 to establish the left endpoint in units of work.
 
 **Conceptual connection.** Even unlimited Clifford gates give mean work $`\eta\Delta/2`$ in this model.
 
@@ -184,7 +184,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Reexpress the work of passive spectral assignment as $`\eta\Delta\,\mathbb E|S_n|/2`$ with $`S_n`$ the sum of $`n`$ independent fair signs. Explain the square-root size of typical absolute magnetization.
 
-**Dependencies and role.** M04–M05 and M13; establish the right endpoint and the quantity that resurfaces in the finite bound.
+**Dependencies and role.** Use M04–M05 and M13 to establish the right endpoint and the quantity that resurfaces in the finite bound.
 
 **Conceptual connection.** The expectation uses fair signs to count the energy levels and their degeneracies. The input population weights still carry the parity bias.
 
@@ -196,7 +196,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Commute a Clifford past a Pauli rotation by conjugating its axis, and repeat to push the Cliffords to one end of the circuit.
 
-**Dependencies and role.** M08–M10 and M13; put every admissible circuit in the form used in the support argument.
+**Dependencies and role.** Use M08–M10 and M13 to put every admissible circuit in the form used in the support argument.
 
 **Conceptual connection.** The final Clifford leaves the dimension and commutation relations of the binary support space invariant.
 
@@ -208,7 +208,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Start with the span generated by battery parity and ancillary stabilizers. After each charged rotation, enlarge the span only by its axis if necessary.
 
-**Dependencies and role.** M06, M09, M11 and M16; turn local conjugation into a global dimension bound.
+**Dependencies and role.** Use M06, M09, M11 and M16 to turn local conjugation into a global dimension bound.
 
 **Conceptual connection.** The proof controls the number of independent directions even when the number of nonzero Pauli terms grows exponentially.
 
@@ -220,7 +220,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Show that each contributing $`Z_i`$ label and each returned ancillary stabilizer generator appears in the final span and that these labels are jointly independent.
 
-**Dependencies and role.** M04, M06, M11 and M17; convert the span bound into a bound on active sites.
+**Dependencies and role.** Use M04, M06, M11 and M17 to convert the span bound into a bound on active sites.
 
 **Conceptual connection.** All the energy terms are single-site $`Z`$ operators, so only the corresponding directions can contribute directly to this work objective.
 
@@ -232,7 +232,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** In the putative saturated case, identify a commuting basis for the enlarged support span. Pull the commutation relations back through the final Clifford and show the rotations leave the original Pauli support unchanged.
 
-**Dependencies and role.** M07 and M16–M18; sharpen the bound on active sites.
+**Dependencies and role.** Use M07 and M16–M18 to sharpen the bound on active sites.
 
 **Conceptual connection.** The refinement uses the commutation structure of the energy terms, beyond their linear independence.
 
@@ -244,7 +244,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Use spectral ordering against the magnetization sum restricted to active sites. Connect their number to the expectation of an absolute fair-sign sum and derive the linear T necessity for a fixed fraction of full work.
 
-**Dependencies and role.** M05, M11, M15 and M18–M19; finish the converse in physical units.
+**Dependencies and role.** Use M05, M11, M15 and M18–M19 to finish the converse in physical units.
 
 **Conceptual connection.** Independent reachable directions and the spectrum of their joint energy each constrain the extractable work.
 
@@ -256,7 +256,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** On an odd active block, show that $`\mathrm{sgn}(\sum_i Z_i)`$ has equal positive and negative multiplicities, and that the positive positions correspond to the lower half of the energy spectrum.
 
-**Dependencies and role.** M05 and M15; translate the spectral benchmark into the operator target for a circuit.
+**Dependencies and role.** Use M05 and M15 to translate the spectral benchmark into the operator target for a circuit.
 
 **Conceptual connection.** With equal energy gaps the required sign function is a Boolean majority, which creates a direct route from sorting to reversible logic.
 
@@ -268,7 +268,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Derive the identity $`\mathrm{sgn}(\sum_i z_i)=z_1\mathrm{sgn}(1+\sum_{i>1}z_1z_i)`$ for odd block size. Relate the products $`z_1z_i`$ to first-spin-controlled CNOTs.
 
-**Dependencies and role.** M08, M12 and M21; obtain the actual reversible transformation rather than a full ordering of all basis strings.
+**Dependencies and role.** Use M08, M12 and M21 to obtain the actual reversible transformation rather than a full ordering of all basis strings.
 
 **Conceptual connection.** The relative controls determine whether the first spin agrees with the majority, so their values can drive a reversible flip.
 
@@ -280,7 +280,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Count relative signs in logarithmic-size blocks. Follow the temporary counter, the total accumulator, the controlled flip and the reverse pass. Account for linear total counting cost and logarithmic reusable clean space.
 
-**Dependencies and role.** M10–M12 and M22; make the sorter a native circuit with explicit resources.
+**Dependencies and role.** Use M10–M12 and M22 to make the sorter a native circuit with explicit resources.
 
 **Conceptual connection.** Recomputing and uncomputing small blocks lets the circuit reuse the same temporary wires and preserve the linear T count.
 
@@ -292,7 +292,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Choose an odd active block of size proportional to the affordable budget, with Clifford compression supplying the constant-work low-budget endpoint. Explain why using one fewer spin at even size leaves the absolute-sign-sum benchmark unchanged and locate the clean workspace requirement.
 
-**Dependencies and role.** M14–M15, M20 and M21–M23; join upper and lower orders and recover the exact full-work endpoint.
+**Dependencies and role.** Use M14–M15, M20 and M21–M23 to join upper and lower orders and recover the exact full-work endpoint.
 
 **Conceptual connection.** The same circuit family spans the sublinear-budget regime and full extraction with linear T count.
 
@@ -304,7 +304,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Follow the first spin through commuting Pauli rotations controlled by the other active spins and the final CNOT fanout. Connect the trigonometric coefficients of conditional polarization to contributions on individual sites.
 
-**Dependencies and role.** M08–M10 and M20; understand an extraction circuit with a different workspace and gate budget.
+**Dependencies and role.** Use M08–M10 and M20 to understand an extraction circuit with a different workspace and gate budget.
 
 **Conceptual connection.** Many sites can each receive a modest polarization, producing total work of square-root order.
 
@@ -316,7 +316,7 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Recall why two T gates cannot raise the upper bound. Rotate three active spins by $`\pi/4`$ about their local $`X`$ axes. Follow the terms with one $`Y`$ factor and how Clifford gates convert those terms into one-site polarizations. Identify the three exact T equivalents and compare the mean work with $`\eta\Delta/2`$.
 
-**Dependencies and role.** M10, M19–M20 and M25; connect a finite native example to a matched impossibility statement.
+**Dependencies and role.** Use M10, M19–M20 and M25 to connect a finite native example to a matched impossibility statement.
 
 **Conceptual connection.** This threshold holds even with exactly returned clean workspace available to the controller. The attaining circuit acts only on the battery.
 
@@ -328,44 +328,44 @@ the map for targeted parts of the single educational anchor.
 
 **Understanding target.** Under uniform word counting, assign each child code its conditional mean. Explain independence of child codes for disjoint blocks. Rank all pairs by their predicted parent mean, keep all rank bits on the same battery lines, and show that the leading bits produce a new uniform code.
 
-**Dependencies and role.** M02, M12, M15 and M21–M24; replace the exact comparator with a hierarchy of reversible finite permutations.
+**Dependencies and role.** Use M02, M12, M15 and M21–M24 to replace the exact comparator with a hierarchy of reversible finite permutations.
 
 **Conceptual connection.** A code groups words into equal-size classes even when their mean energies differ. The lower rank bits preserve the information needed for an inverse.
 
 **Sources.** [Watrous, §6.3](https://jhwatrous.github.io/UQIC.pdf#page=183) and [reversible rank order](../science/hierarchical-sorter.md#store-a-conditional-mean-in-reversible-rank-order).
 
-### M28 Turn conditional error into a work guarantee
+### M28 Compile a fixed-accuracy rank circuit
 
-**Central question.** Why does repeated rank coarsening leave the root sign strongly correlated with energy?
+**Central question.** Why do more accurate rank codes near the root still permit a linear native T count?
 
-**Understanding target.** Explain how child prediction errors and new within-interval error add in mean square. Use the summable schedule of per-height errors to control the difference between the true sum and the prediction at the root. Relate the balanced top rank bit to the mean absolute prediction by symmetry.
+**Understanding target.** Add the child prediction errors and the new within-bin error in mean square. Use symmetry to convert the root's absolute prediction into work. Compile each finite rank permutation with controlled exchanges, restoring the borrowed battery bits for every input.
 
-**Dependencies and role.** M04, M15 and M27; convert the retained code information into a fixed-fraction lower bound on work.
+**Dependencies and role.** M10–M12, M15, M20 and M27 connect code resolution and circuit cost at fixed accuracy.
 
-**Conceptual connection.** The loss comes from the code's finite resolution. The circuit implements its chosen permutations exactly.
+**Conceptual connection.** The error budget is summable along a branch. Higher merges cost more gates but occur less often. The two bounds together yield any fixed fraction of the optimum with a linear number of T gates and no extra qubits.
 
-**Sources.** [Conditional mean-square bound](../science/hierarchical-sorter.md#bound-the-loss-from-discarding-rank-bits) and [conversion to work](../science/hierarchical-sorter.md#convert-the-top-rank-bit-into-work).
+**Sources.** [Mean-square error](../science/hierarchical-sorter.md#bound-the-loss-from-discarding-rank-bits), [root sign](../science/hierarchical-sorter.md#convert-the-top-rank-bit-into-work) and [borrowing and compilation](../science/hierarchical-sorter.md#compile-the-finite-permutations).
 
-### M29 Compile and borrow battery bits
+### M29 Count the cost of moving parity
 
-**Central question.** How can exact native gates implement the rank permutations on the existing battery lines within linear total cost?
+**Central question.** Why is the minimum intermediate weight for sixteen spins 24 while the full noise exponent is 25?
 
-**Understanding target.** Decompose finite permutations into controlled exchanges and use an arbitrarily initialized battery bit to implement a controlled flip while restoring the borrowed bit. Explain why the more expensive higher merges occur sparsely enough for the total T count to be linear at fixed accuracy.
+**Understanding target.** Track a single occupied successor per gate even when terms split. Bound each merger time by the size of its backward cone. Sum the corresponding leaf depths and exhibit a balanced schedule of CNOTs and adjacent SWAPs that attains equality.
 
-**Dependencies and role.** M10–M12 and M27–M28; make the rank construction an exact native circuit with no ancillary register.
+**Dependencies and role.** M03–M04, M08–M09 and M13 connect the gate-by-gate noise multiplier to distance along the line.
 
-**Conceptual connection.** Pointwise return of a borrowed bit by an exact basis permutation also restores it when it is correlated with the other battery lines.
+**Conceptual connection.** Only the seven intermediate weights enter the 24. The eighth layer leaves a singleton that also receives noise. For $`n=2^m`$ the surviving bias is $`(1-p)^{n(m-1)/2+1}`$ at depth $`n/2`$. The merger argument extends to forests when several marks survive.
 
-**Sources.** [Exact finite-permutation compilation](../science/hierarchical-sorter.md#compile-the-finite-permutations) and [verification guide](../verification/README.md).
+**Sources.** [Gathering proof](../science/parity-gathering.md#exact-cost-of-gathering), [sixteen-site schedule](../science/parity-gathering.md#sixteen-spins-in-eight-layers), [forest bound](../science/parity-gathering.md#a-forest-bound-for-capped-weights) and [verification guide](../verification/README.md).
 
-### M30 The finite-control work law
+### M30 How the control model sets the work limit
 
-**Central question.** Why does a supplied parity bias have work on two different scales under Clifford and general circuit control?
+**Central question.** When can a circuit convert the available parity bias into nearly all of its noiseless work?
 
-**Understanding target.** Connect invisible local input bias, the count of reachable energy directions and spectral sorting. Explain how the battery-only rank circuit attains the native work–T order and any fixed fraction of the unrestricted value, while the majority circuit with logarithmic returned clean space attains the unrestricted value exactly. Identify the established Clifford endpoint and the new gate-budget comparison.
+**Understanding target.** Relate the native T necessity to the active energy directions. Compare exact majority with returned workspace and fixed-accuracy ranking on the battery alone. On the noisy line, explain why increasing the retained width to $`O(\log m)`$ permits vanishing loss after gathering, including during routing and synthesis.
 
-**Dependencies and role.** M13–M29; integrate the physics, proof and construction into one operational account.
+**Dependencies and role.** M13–M29 join the two gate models through the same unrestricted benchmark and the same underlying rank construction.
 
-**Conceptual connection.** The proofs constrain the work objective directly. Finite checks can reproduce particular circuit mechanisms and work values, while the support and error arguments give the all-size guarantees.
+**Conceptual connection.** At fixed $`c\gt0`$, $`p=c/(nm)`$ and depth at most $`\lfloor n\sqrt m\rfloor`$, the optimal gate work divided by noiseless ergotropy tends to $`e^{-c/2}`$. The upper bound needs a spectral estimate for coherent branching beyond the single-path calculation. The linear depth of the attaining circuit uses arbitrary local rotations, whose native T synthesis is a separate resource question.
 
-**Sources.** [Main model](../science/model.md), [converse](../science/converse.md), [majority circuit](../science/majority-circuit.md), [battery-only rank circuit](../science/hierarchical-sorter.md) and [related work](../references/related-work.md).
+**Sources.** [Native work law](../science/model.md), [majority sorter](../science/majority-circuit.md), [battery-only ranks](../science/hierarchical-sorter.md), [noisy inverse sorter](../science/parity-gathering.md#the-inverse-rank-circuit) and [branching bound](../science/parity-gathering.md#why-coherent-branching-has-the-same-limit).

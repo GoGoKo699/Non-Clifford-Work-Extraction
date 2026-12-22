@@ -9,6 +9,7 @@
 - [Majority circuit](science/majority-circuit.md): Full ergotropy, exact Toffoli synthesis route and logarithmic clean workspace.
 - [Rank-based circuit](science/hierarchical-sorter.md): Linear T count and any fixed fraction of the full work on the battery alone.
 - [Ancilla-free circuits](science/ancilla-free.md): Tunable rotation protocol, exact ancilla-free three-T optimum and synthesis costs.
+- [Parity gathering](science/parity-gathering.md) gives the exact weight cost, the sixteen-spin example and the inverse circuit in the separate noisy local-depth model.
 - [Related work](references/related-work.md): Attribution for the Clifford-only and unrestricted endpoints and circuit primitives.
 
 ## Learning and verification
