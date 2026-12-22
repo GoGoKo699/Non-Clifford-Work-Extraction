@@ -3,24 +3,26 @@
 A spin battery can be uniform on every proper subset of its spins and still
 have an overall preference for even parity. Its energy depends on each spin's
 local polarization. The task is to turn the supplied global bias into local
-polarizations using a limited number of T gates.
+polarizations. One model limits the number of T gates. A second model
+limits the depth on a noisy line and allows arbitrary local unitaries.
 
 The educational anchor is **John Watrous, *Understanding Quantum Information
-and Computation***, the author-hosted written edition dated July 2025. Section
-numbers refer to that edition. [Course PDF](https://jhwatrous.github.io/UQIC.pdf)
+and Computation***, the author's 498-page written edition
+with a July 2025 preface, accessed 22 December 2026. [Course PDF](https://jhwatrous.github.io/UQIC.pdf)
 
 | Read in Watrous | Use in this project |
 | --- | --- |
 | Chapter 9 and §9.4, density matrices and reduced states | Represent a parity-biased probability distribution as a diagonal density matrix. Use the partial trace to show that every proper subset is uniform. |
+| [§10.1](https://jhwatrous.github.io/UQIC.pdf#page=294) and [§10.2](https://jhwatrous.github.io/UQIC.pdf#page=302), channels | Read a spin replacement as [uniform Pauli conjugation](https://jhwatrous.github.io/UQIC.pdf#page=312). This gives the survival factor of each nonidentity Pauli. |
 | §§14.1 and 14.3, Pauli observables and Clifford operations | Read $`Z_i`$ as a site observable and $`Z_1\cdots Z_n`$ as one Pauli string. Use Clifford conjugation to follow the string through a circuit. |
 | §6.3, classical computations on quantum computers | Compute and uncompute a Boolean weight comparator. Use the section on invertible functions to see why the map from a word to its full rank can act reversibly on the same wires. |
-| §16.2, implementing gates with magic states | Identify the T gate and its role as a non-Clifford logical operation. This project counts logical T gates, with exact ideal Cliffords available. |
+| §16.2, implementing gates with magic states | Identify the T gate and its role as a non-Clifford logical operation. The native gate model counts logical T gates and allows exact Cliffords. |
 
 ## Translate the notation
 
 | Foundation | Project notation and meaning |
 | --- | --- |
-| Density matrix for a composite system | $`\rho_\eta=2^{-n}(I+\eta P)`$ on the battery, with $`P=Z_1\cdots Z_n`$ and $`0<\eta\le 1`$. |
+| Density matrix for a composite system | $`\rho_\eta=2^{-n}(I+\eta P)`$ on the battery, with $`P=Z_1\cdots Z_n`$ and $`0\lt\eta\le 1`$. |
 | Observable and its expectation | $`Z_i`$ has value $`z_i=(-1)^{x_i}`$ on bit string $`x`$. The energy on that spin is $`\Delta(1-z_i)/2`$. |
 | Unitary operation and conjugation | $`U\rho_\eta U^\dagger`$ is the output state. Tracking the conjugation $`UPU^\dagger`$ follows the deviation from the uniform state. |
 | Standard-basis ancillary qubits | A clean ancillary register begins in $`\lvert 0\cdots0\rangle`$ and returns to it exactly. A Clifford can change the choice of pure stabilizer basis. |
@@ -28,7 +30,7 @@ numbers refer to that edition. [Course PDF](https://jhwatrous.github.io/UQIC.pdf
 
 At input, tracing out even one spin kills the parity term because
 $`\mathrm{Tr}Z=0`$. Thus every site begins with zero polarization and
-mean energy $`\Delta/2`$. The battery work equals $`\Delta/2`$ times the sum
+mean energy $`\Delta/2`$. In the noiseless model, work equals $`\Delta/2`$ times the sum
 of the output $`Z_i`$ expectations. The endpoint asks for mean energy decrease
 under cyclic unitary control of the supplied battery. [Battery model](../science/model.md)
 
@@ -147,7 +149,62 @@ majority circuit gives the exact unrestricted work with $`O(n)`$ T gates and
 $`O(\log n)`$ clean qubits returned in their initial states.
 [Battery-only rank circuit](../science/hierarchical-sorter.md)
 
-Watrous supplies density matrices, Pauli and Clifford operations, and
-reversible simulation. The support count with exact workspace return, its
-spectral conversion, and the majority and rank circuits are developed in
-the project. The [milestone map](milestones.md) joins these steps into one route.
+## Gather parity before noise washes it out
+
+In the [line model](../science/parity-gathering.md), start with full parity
+bias $`\eta=1`$ on $`n=2^m`$ spins. There are no helpers or measurements.
+Each layer contains disjoint one-spin or neighboring two-spin unitaries.
+Every spin, even an idle one, is replaced by $`I/2`$ with probability
+$`p=c/(nm)`$ independently after each layer. Here $`c\gt0`$ is fixed.
+
+The uniform mixture of the four Pauli conjugations kills each traceless
+one-spin Pauli. Applying that mixture with probability $`p`$ therefore
+multiplies a string of weight $`w`$ by $`(1-p)^w`$. The cost of moving a
+string depends on its weight at each layer.
+
+Start with four occupied sites. Merge the first pair onto site 2 and the
+second pair onto site 3. A final CNOT puts both marks on one spin. The
+weights after the layers are 2 and 1. The last gate earns
+$`\Delta(1-p)^2/2`$, while the remaining polarization after its noise is
+$`(1-p)^3`$. The difference in polarization units is heat exchanged with
+the bath. It is excluded from gate work.
+
+On [sixteen sites](../science/parity-gathering.md#sixteen-spins-in-eight-layers),
+the weights are $`8,4,4,2,2,2,2,1`$. Why can a split never reduce the
+intermediate sum below 24? Follow one occupied output on each gate,
+keeping marks together once they meet. A mark carrying $`s`$ inputs needs
+at least $`s/2`$ layers because a site's backward cone spans at most two
+sites per layer of elapsed time. Summing over mergers counts each original
+site once per ancestor. A balanced binary tree minimizes the sum of these
+leaf depths. Its dyadic schedule reaches the minimum at depth $`n/2`$.
+
+The last singleton contributes one more noise factor. The surviving bias is
+
+```math
+(1-p)^{n(m-1)/2+1}\longrightarrow e^{-c/2}.
+```
+
+## Make the work loss from sorting vanish
+
+The fixed-accuracy T-count theorem allows a constant fractional loss.
+For a sharp asymptotic work ratio on the line, let the retained label
+width grow with the chain. With $`q=\lceil6\log_2(m+1)\rceil`$, the
+total mean-square prediction error is at most $`8m/2^{q/2}`$.
+This tends to zero. In the [inverse rank circuit](../science/parity-gathering.md#the-inverse-rank-circuit),
+the errors of centered child observables on disjoint blocks combine by
+averaging their squared norms. A local layer acting on at most $`2q`$
+active labels per block adds at most $`2qp`$ in normalized
+Hilbert–Schmidt norm. The full $`O(n)`$ depth, including routing and
+synthesis, therefore adds only $`O(nqp)=o(1)`$.
+
+The circuit fits the $`\lfloor n\sqrt m\rfloor`$ budget for sufficiently
+large $`m`$. The [branching bound](../science/parity-gathering.md#why-coherent-branching-has-the-same-limit)
+uses a forest of tracked paths and even spectral moments to cover circuits
+that never gather to a single spin. The optimal fraction of noiseless
+ergotropy tends to $`e^{-c/2}`$. The local circuit uses general rotations,
+so this depth estimate alone gives no native T count.
+
+Watrous supplies the foundations in states, channels and reversible
+circuits. The [milestone map](milestones.md) connects them to the
+support bound with workspace return, the two sorters and the separate
+cost of moving parity through a noisy line.
