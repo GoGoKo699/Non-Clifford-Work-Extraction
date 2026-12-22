@@ -4,7 +4,7 @@ The circuit below transforms the parity bias into local energy decreases without
 
 ## A star of conditional rotations
 
-First compress the global parity to $`Z_1`$ with CNOTs. Choose $`q`$ target battery spins, indexed by 2 through $`q+1`$, where $`1\le q\le n-1`$. Around the hub spin apply a fixed Clifford rotation about $`Y_1`$ and one rotation about $`Y_1Z_j`$ of angle $`\theta`$ per target. The convention for a rotation about $`P`$ is $`\exp(-i\theta P/2)`$. Choose the hub offset $`-\pi/2`$. The conditional rotations commute, so for fixed target signs the total angle is $`\theta\sum_j z_j-\pi/2`$.
+First compress the global parity to $`Z_1`$ with CNOTs. Choose $`q`$ target battery spins, indexed by 2 through $`q+1`$, where $`1\le q\le n-1`$. Around the hub spin apply a fixed Clifford rotation about $`Y_1`$ and one rotation about $`Y_1Z_j`$ of angle $`\theta`$ per target. The convention for a rotation about $`P\,`$ is $`\exp(-i\theta P/2)`$. Choose the hub offset $`-\pi/2`$. The conditional rotations commute, so for fixed target signs the total angle is $`\theta\sum_j z_j-\pi/2`$.
 
 In the conjugated deviation operator the diagonal hub term is $`Z_1\sin(\theta\sum_j Z_j)`$. The term involving $`X_1`$ is off-diagonal and never contributes to the energy, including after the final CNOTs from the hub to each target. Those CNOTs map $`Z_1Z_j`$ to $`Z_j`$. The coefficient for each output-site $`Z_j`$ is the uniform sign average of $`z_j\sin(\theta\sum_\ell z_\ell)`$. Factor the corresponding complex exponential over the signs to obtain
 
